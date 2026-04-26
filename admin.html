@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>365 Cars Workspace</title>
+    <!-- Modern Sans-serif Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- Toast Notification System -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Auth Screen -->
+    <div id="authOverlay" class="auth-overlay">
+        <div class="auth-card">
+            <div class="auth-brand">
+                <i class="fa-solid fa-car-side"></i>
+                <h2>Workspace</h2>
+            </div>
+            <p class="auth-sub">Enter your credentials to access the admin portal.</p>
+            <form id="authForm">
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="authPassword" placeholder="Admin Password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Authenticate</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="appRoot" class="app-root hidden">
+        <div id="sidebarOverlay" class="sidebar-overlay"></div>
+        
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar">
+            <div class="sidebar-brand">
+                <img src="assets/logo.jpeg" alt="365 Cars Logo" class="sidebar-logo">
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">OVERVIEW</div>
+                <a href="#dashboard" class="nav-item active" data-target="dashboard">
+                    <i class="fa-solid fa-chart-line"></i> Dashboard
+                </a>
+                <a href="#leads" class="nav-item" data-target="leads">
+                    <i class="fa-solid fa-inbox"></i> Customer Leads
+                    <span class="nav-badge" id="navLeadsBadge">0</span>
+                </a>
+
+                <div class="nav-section">CONFIGURATION</div>
+                <a href="#settings" class="nav-item" data-target="settings">
+                    <i class="fa-solid fa-sliders"></i> Global Settings
+                </a>
+                <a href="#content" class="nav-item" data-target="content">
+                    <i class="fa-solid fa-pen-nib"></i> Site Content
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" target="_blank" class="nav-item">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Live Site
+                </a>
+                <button id="logoutBtn" class="nav-item text-danger">
+                    <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="app-main">
+            <!-- Dynamic Header -->
+            <header class="app-header">
+                <div class="header-left">
+                    <button class="mobile-toggle-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h2 class="view-title" id="currentViewTitle">Dashboard</h2>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" id="globalSaveBtn">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Publish Changes
+                    </button>
+                </div>
+            </header>
+
+            <div class="app-content-scroll">
+                
+                <!-- View: Dashboard -->
+                <div id="view-dashboard" class="view-panel active">
+                    <div class="grid-layout">
+                        <!-- Revenue Cards -->
+                        <div class="kpi-card gradient-primary">
+                            <div class="kpi-header">
+                                <span>Total Revenue</span>
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+                            <div class="kpi-value" id="kpiTotalRev">₹0</div>
+                            <div class="kpi-meta"><i class="fa-solid fa-arrow-trend-up"></i> Lifetime complete stats</div>
+                        </div>
+                        <div class="kpi-card gradient-secondary">
+                            <div class="kpi-header">
+                                <span>Monthly Revenue</span>
+                                <i class="fa-solid fa-calendar"></i>
+                            </div>
+                            <div class="kpi-value" id="kpiMonthRev">₹0</div>
+                            <div class="kpi-meta">Current 30 days</div>
+                        </div>
+                        <div class="kpi-card gradient-tertiary">
+                            <div class="kpi-header">
+                                <span>Weekly Revenue</span>
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <div class="kpi-value" id="kpiWeekRev">₹0</div>
+                            <div class="kpi-meta">Last 7 days</div>
+                        </div>
+                    </div>
+
+                    <div class="grid-layout mt-4">
+                        <div class="stat-box">
+                            <div class="stat-icon text-blue"><i class="fa-solid fa-users"></i></div>
+                            <div class="stat-data">
+                                <span class="stat-val" id="statLeadsTotal">0</span>
+                                <span class="stat-lbl">Total Leads</span>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon text-yellow"><i class="fa-solid fa-clock"></i></div>
+                            <div class="stat-data">
+                                <span class="stat-val" id="statLeadsPending">0</span>
+                                <span class="stat-lbl">Pending Review</span>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon text-green"><i class="fa-solid fa-check-double"></i></div>
+                            <div class="stat-data">
+                                <span class="stat-val" id="statLeadsComplete">0</span>
+                                <span class="stat-lbl">Completed Jobs</span>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon text-purple"><i class="fa-solid fa-car"></i></div>
+                            <div class="stat-data">
+                                <span class="stat-val" id="statUniqueCars">0</span>
+                                <span class="stat-lbl">Unique Models</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View: Customer Leads -->
+                <div id="view-leads" class="view-panel">
+                    <div class="panel-card flex-col">
+                        <div class="panel-header border-bottom">
+                            <div class="search-wrapper">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="leadSearchInput" placeholder="Search customer, phone, or car...">
+                            </div>
+                            <div class="panel-actions">
+                                <button class="btn btn-outline" id="refreshLeadsBtn"><i class="fa-solid fa-rotate-right"></i> Refresh</button>
+                                <button class="btn btn-outline" id="exportLeadsBtn"><i class="fa-solid fa-download"></i> CSV</button>
+                                <button class="btn btn-danger" id="clearLeadsBtn"><i class="fa-solid fa-trash"></i> Clear All</button>
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table class="modern-table">
+                                <thead>
+                                    <tr>
+                                        <th>Received</th>
+                                        <th>Customer Info</th>
+                                        <th>Car Model</th>
+                                        <th>Request Details</th>
+                                        <th>Status & Billing</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="leadsTableBody">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="panel-footer">
+                            <span class="text-sm text-dim" id="leadsCountText">Showing 0 leads automatically synced from local storage.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View: Settings -->
+                <div id="view-settings" class="view-panel">
+                    <div class="settings-grid">
+                        
+                        <div class="panel-card">
+                            <div class="panel-header">
+                                <h3>Brand Identity</h3>
+                            </div>
+                            <div class="panel-body">
+                                <div class="form-group">
+                                    <label>Site Title</label>
+                                    <input type="text" id="config-siteTitle" class="form-control">
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col">
+                                        <label>Logo Asset Path</label>
+                                        <input type="text" id="config-logoUrl" class="form-control">
+                                    </div>
+                                    <div class="col">
+                                        <label>Theme Accent (Hex)</label>
+                                        <div class="color-input">
+                                            <input type="color" id="config-themeAccentColor">
+                                            <input type="text" id="config-themeAccent" class="form-control border-left-0">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel-card">
+                            <div class="panel-header">
+                                <h3>Contact Details</h3>
+                            </div>
+                            <div class="panel-body">
+                                <div class="form-group row">
+                                    <div class="col">
+                                        <label>Primary Phone</label>
+                                        <input type="text" id="config-contactPhone1" class="form-control">
+                                    </div>
+                                    <div class="col">
+                                        <label>Alt Phone 1</label>
+                                        <input type="text" id="config-contactPhone2" class="form-control">
+                                    </div>
+                                    <div class="col">
+                                        <label>Alt Phone 2</label>
+                                        <input type="text" id="config-contactPhone3" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col">
+                                        <label>Address Line 1</label>
+                                        <input type="text" id="config-contactAddress1" class="form-control">
+                                    </div>
+                                    <div class="col">
+                                        <label>Address Line 2</label>
+                                        <input type="text" id="config-contactAddress2" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel-card">
+                            <div class="panel-header">
+                                <h3>System Integrations</h3>
+                            </div>
+                            <div class="panel-body">
+                                <div class="form-group">
+                                    <label>Google Apps Script URL (Cloud Backup)</label>
+                                    <input type="text" id="config-googleSheetAppUrl" class="form-control" placeholder="https://script.google.com/macros/s/...">
+                                    <small class="help-text">Leave blank to rely purely on local browser storage for leads.</small>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- View: Content -->
+                <div id="view-content" class="view-panel">
+                    <div class="settings-grid">
+                        
+                        <div class="panel-card">
+                            <div class="panel-header">
+                                <h3>Hero Section</h3>
+                            </div>
+                            <div class="panel-body">
+                                <div class="form-group">
+                                    <label>Hero Background Path</label>
+                                    <input type="text" id="config-heroImageUrl" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>Hero Main Title</label>
+                                    <input type="text" id="config-heroTitle" class="form-control">
+                                    <small class="help-text">Wrap words in <code>&lt;span class="text-accent"&gt;</code> to highlight them.</small>
+                                </div>
+                                <div class="form-group">
+                                    <label>Hero Subtitle</label>
+                                    <textarea id="config-heroSubtitle" class="form-control" rows="3"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel-card">
+                            <div class="panel-header flex-between">
+                                <h3>Featured Service Packages</h3>
+                                <button class="btn btn-primary btn-sm" id="addServicePackageBtn"><i class="fa-solid fa-plus"></i> Add Package</button>
+                            </div>
+                            <div class="panel-body" id="servicePackagesContainer">
+                                <!-- Dynamically populated by JS array -->
+                            </div>
+                        </div>
+
+                        <div class="panel-card">
+                            <div class="panel-header">
+                                <h3>Additional Content Blocks</h3>
+                            </div>
+                            <div class="panel-body">
+                                <p class="text-sm text-dim mb-3">Add supplementary paragraphs for SEO or extra warranty information.</p>
+                                <div id="descItemsWrapper" class="items-wrapper"></div>
+                                <button class="btn btn-outline btn-sm mt-2" id="addDescRowBtn"><i class="fa-solid fa-plus"></i> Add Block</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Revenue Custom Prompt Modal -->
+    <div id="revenueOverlay" class="auth-overlay hidden" style="z-index: 10000; align-items: center; justify-content: center; backdrop-filter: blur(8px); background: rgba(0,0,0,0.6);">
+        <div class="auth-card" style="max-width:400px; padding:30px; text-align:center;">
+            <div style="font-size:3rem; color:var(--accent); margin-bottom:15px;"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+            <h2 style="margin-bottom:10px;">Job Completed!</h2>
+            <p class="text-sm text-dim mb-4">Please log the total revenue earned for this service job.</p>
+            <input type="number" id="revenueInput" class="form-control mb-4" placeholder="e.g. 2999" value="2999" style="text-align:center; font-size:1.2rem;">
+            <div style="display:flex; gap:10px;">
+                <button class="btn btn-outline" id="revenueCancelBtn" style="flex:1;">Cancel</button>
+                <button class="btn btn-primary" id="revenueConfirmBtn" style="flex:1;">Save Revenue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- System core -->
+    <script src="config.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
